@@ -173,19 +173,19 @@ if have_lsp then
       ]], false)
     end
   end
-  nvim_lsp.clangd.setup{
+  vim.lsp.config("clangd", {
     cmd = { "clangd", "--background-index", "--compile-commands-dir=build", "-j=8" },
     on_attach = on_attach,
-  }
-  nvim_lsp.cmake.setup{ on_attach = on_attach }
-  nvim_lsp.gdscript.setup{ on_attach = on_attach }
-  nvim_lsp.omnisharp.setup{
+  })
+  vim.lsp.config("cmake", { on_attach = on_attach })
+  vim.lsp.config("gdscript", { on_attach = on_attach })
+  vim.lsp.config("omnisharp", {
     cmd = { "omnisharp", "--languageserver" , "--hostPID", tostring(vim.fn.getpid()) },
     on_attach = on_attach,
-  }
-  nvim_lsp.pyright.setup{ on_attach = on_attach }
-  nvim_lsp.rls.setup{ on_attach = on_attach }
-  nvim_lsp.tsserver.setup{ on_attach = on_attach }
+  })
+  vim.lsp.config("pyright", { on_attach = on_attach })
+  vim.lsp.config("rls", { on_attach = on_attach })
+  vim.lsp.config("ts_ls", { on_attach = on_attach })
 end
 EOF
 
